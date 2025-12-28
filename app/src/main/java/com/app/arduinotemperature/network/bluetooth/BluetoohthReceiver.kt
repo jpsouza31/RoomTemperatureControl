@@ -1,4 +1,4 @@
-package com.app.arduinotemperature.ui.availableDevices
+package com.app.arduinotemperature.network.bluetooth
 
 import android.bluetooth.BluetoothDevice
 import android.content.BroadcastReceiver

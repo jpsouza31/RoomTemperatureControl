@@ -7,21 +7,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -55,7 +51,6 @@ fun AutomaticControlSection(
             )
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Temperature Input
             OutlinedTextField(
                 value = targetTemperature,
                 onValueChange = { onTargetTemperatureChanged(it) },
@@ -68,7 +63,18 @@ fun AutomaticControlSection(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.Black,
+                    unfocusedTextColor = Color.Black,
+                    cursorColor = Color.Black,
+
+                    focusedBorderColor = Color.Black,
+                    unfocusedBorderColor = Color.Gray,
+
+                    focusedLabelColor = Color.Black,
+                    unfocusedLabelColor = Color.Gray
+                )
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -81,23 +87,11 @@ fun AutomaticControlSection(
                 ActionButton(
                     modifier = Modifier.weight(1f),
                     onPressed = {
-                        onSendCommand("2")
-                        onSendCommand(targetTemperature)
+                        onSendCommand("AT-${targetTemperature}")
                     },
                     containerColor = Color(0xFF4CAF50),
                     icon = Icons.Default.PlayArrow,
-                    text = "LIGAR AUTO"
-                )
-
-                ActionButton(
-                    modifier = Modifier.weight(1f),
-                    onPressed = {
-                        onSendCommand("3")
-                        onSendCommand(targetTemperature)
-                    },
-                    containerColor = Color(0xFFF44336),
-                    icon = Icons.Default.Close,
-                    text = "DESLIGAR AUTO"
+                    text = "Enviar"
                 )
             }
 

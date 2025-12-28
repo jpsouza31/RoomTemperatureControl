@@ -60,7 +60,6 @@ fun ConnectionStatus(
             IconButton(
                 onClick = {
                     onConnectPressed()
-//                    isConnected = !isConnected
                 }
             ) {
                 Icon(

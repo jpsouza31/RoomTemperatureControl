@@ -5,7 +5,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.app.arduinotemperature.ui.availableDevices.AvailableDevicesScreen
 import com.app.arduinotemperature.ui.home.HomeScreen
 
 @Composable
@@ -23,15 +22,7 @@ fun ArduinoTemperature(
             route = "home",
         ) {
             HomeScreen(
-                onConnectPressed = {
-                    navController.navigate("availableDevicesScreen")
-                }
             )
-        }
-        composable(
-            route = "availableDevicesScreen",
-        ) {
-            AvailableDevicesScreen()
         }
     }
 }
